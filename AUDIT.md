@@ -1,8 +1,9 @@
 # DOT GYM — Technical Audit Report
 
 **Project:** DOT GYM (باشگاه بدنسازی دات), Lahijan, Gilan, Iran
-**Repository:** `fardad-maboudi/dot-gym` — branch `arena/88739b8f-dot-gym` (base `a0b5c21`)
-**Audit date:** 2026-11-30
+**Repository:** `fardad-maboudi/dot-gym` — branch `arena/88739b8f-dot-gym`; scaffold available on `main` @ `3e5f857`
+**Joorchin app ID:** `6b0d60728d5ceb68dfe8d998` (Studio)
+**Audit date:** 2026-11-30 · revised after the scaffold, app ID and reference image were supplied
 **Status:** Discovery only. No application code was written, and no existing behaviour was modified.
 **Platform:** Joorchin generated-site (native React + Vite), package `@joorchin/client-sdk` v0.3.2 / generated-site v1.0.117
 
@@ -10,15 +11,15 @@
 
 ## 0. Executive summary
 
-The repository contains **one file**: `README.md`. The README describes the *Joorchin native site starter* (J-T) in detail — page discovery under `src/pages/**/*.jsx`, a vendored `vendor/site-ui`, `joorchin/models.json`, `public/images/`, pnpm scripts — but **none of that scaffold is present**. There is no `package.json`, no `src/`, no build config, no fonts, no images, no logo.
+At the first pass the repository held **one file**, `README.md`, describing a scaffold that was absent. That is no longer true: `main` now carries the full J-T scaffold (333 files, `scaffoldRevision 3a3552ba…`, v1.0.117), the Joorchin app ID is known (`6b0d60728d5ceb68dfe8d998`), and the visual reference is committed as `public/images/reference-image.jpg`. This branch still holds only the two documents — bringing `main` in is the first mechanical step of implementation.
 
 So the honest starting position is:
 
-1. **This is not an existing application to audit — it is an empty repo with a specification in its README.** Any "current architecture" statement today is really "the architecture the README promises".
+1. **The working branch was empty; `main` now carries the scaffold.** At the time of the first pass this repository held only `README.md`. The owner has since pushed the J-T scaffold to `main` (`2e2b84d set the structure`, `3e5f857 add reference-image`, 333 files) and supplied the Joorchin **app ID `6b0d60728d5ceb68dfe8d998`** and the reference image. The scaffold is therefore real and verified in-repo (§2.1); it is **not yet on this working branch**, which is a mechanical, one-command step once implementation is approved.
 2. That promised architecture was verifiable upstream. I inspected the real starter (`tahalahij/J-T`, the public scaffold this README is copied from) and the public SDK, so the target architecture, the immutable/editable file split, routing, auth and booking contracts are all documented below with evidence — not guessed.
 3. **Nothing about DOT GYM's own backend is known or verified.** There is no `VITE_APP_ID`, no Joorchin app, no installed plugins, no seeded services/resources, and no credentials in this repo or in this session. Everything server-side is contract-level only.
-4. **The primary visual reference could not be fetched as pixels.** `i.pinimg.com` is TLS-blocked from this sandbox (`fetch_page` → HTTP 500, `curl`/`urllib` → TLS EOF, HTTP 000). Its *metadata* was recoverable (see §2.4); that plus the DOT GYM Instagram and the black/white/red brand constraint is what `DESIGN.md` is built on. Pixel-accurate fidelity requires the file to be uploaded into the workspace.
-5. **There are zero brand assets in the repository** — no logo file, no photography. Instagram confirms the brand exists and gives contact facts; it does not give us licence to reuse its images.
+4. **The visual reference is now in hand.** The Pinterest URL is TLS-blocked from this sandbox, but the owner committed the file as `public/images/reference-image.jpg`, and `DESIGN.md` §2 is written from the pixels: a desktop landing page (header, hero, stats band, programs section) plus a three-screen app triptych. It corrected five assumptions from the earlier metadata-only pass.
+5. **There are zero brand assets in the repository** — no logo file, no photography. `public/images/reference-image.jpg` is a *design reference*, not a brand asset. Instagram confirms the brand exists and gives contact facts; it does not give us licence to reuse its images.
 
 **Recommendation:** do not start page implementation yet. First resolve four decisions (§9): scaffold restoration, Joorchin app identity, plugin installation, and assets/reference confirmation. Everything else is designed and ready.
 
@@ -28,12 +29,12 @@ So the honest starting position is:
 
 | # | Source | What it establishes | Confidence |
 |---|---|---|---|
-| 1 | Local repo (`git`, `ls`, `git show`) | Only `README.md` tracked, single commit `a0b5c21` by Fardad Maboudi, 2026-11-30, empty tree otherwise | **Verified** |
-| 2 | `README.md` (repo root, 40 lines) | The intended platform, page-authoring rules, required commands, artifact expectations | **Verified as text**, *not* as files |
+| 1 | Local repo + `origin/main` (`git fetch`, `git ls-tree`, `git show`) | `main` @ `3e5f857` carries the full J-T scaffold (333 files); this working branch still holds only docs | **Verified** |
+| 2 | `README.md` + `package.json` + `joorchin/project.json` on `main` | Intended platform, page rules, commands — now backed by real files (`scaffoldRevision 3a3552ba…`, v1.0.117) | **Verified** |
 | 3 | `tahalahij/J-T` via GitHub API | The real scaffold this README is derived from: file inventory, hash manifest, routing, auth/booking clients, styles, fonts, exporters | **Verified upstream** (public repo, `scaffoldRevision 3a3552ba…`, `generatedSiteVersion 1.0.117`) |
 | 4 | `@joorchin/client-sdk@0.3.2` from npm (109 files, type declarations + bundled routes) | Platform API surface: entities, auth, bookings, functions, integrations, plugins, push, payments, websocket | **Verified**, contract-level only (no live calls) |
 | 5 | `https://www.instagram.com/dot__gym/?hl=en` | Brand identity, audience, contact facts, content style | **Verified** (public profile page) |
-| 6 | `https://i.pinimg.com/736x/df/1b/24/df1b2492f83a3f2709f13aee3c19248c.jpg` | Visual reference | **NOT retrieved** — metadata only, see §2.4 |
+| 6 | `public/images/reference-image.jpg` on `main` (736 × 1104) | Visual reference: desktop landing page + 3 app screens | **Verified** (pixels inspected; see `DESIGN.md` §2) |
 | 7 | `fardad-maboudi/inorth-clinic-booking`, `inorth-jerka` (same owner, prior integrations) | How this owner has integrated the same platform before; known platform defects; `DESIGN.md`/`FEATURES.md` house style | **Verified as prior art**, treated as *claims to re-verify*, not as SDK truth |
 
 No backend call was made with real credentials, because none exist. No statement in this report should be read as "this endpoint works" — only "this endpoint is in the published contract".
@@ -44,33 +45,60 @@ No backend call was made with real credentials, because none exist. No statement
 
 ### 2.1 Repository inventory
 
+**Branch `arena/88739b8f-dot-gym` (this working branch, base `a0b5c21`)**
+
 ```
 /home/user/dot-gym
-├── .git/            (1 commit, branch arena/88739b8f-dot-gym)
-└── README.md        (2012 bytes)
+├── .git/
+├── README.md
+├── AUDIT.md      ← this document
+└── DESIGN.md
 ```
 
-- `git ls-files` → `README.md` only. `git log` → `a0b5c21 first commit`.
-- No `package.json`, `pnpm-lock.yaml`, `vite.config.js`, `src/`, `public/`, `joorchin/`, `vendor/`, `docs/`, `START_HERE.md`, `miniapp/`, `scripts/`, `.joorchin/`.
-- Remote: `https://github.com/fardad-maboudi/dot-gym.git`; the GitHub repo is ~0 KB, no description, created 2026-11-30.
-- No other branches, no stashes, no tags.
+**`origin/main` @ `3e5f857`** — the real scaffold, verified in-repo:
 
-### 2.2 What the README promises (and does not deliver)
+```
+a0b5c21  first commit            (README only)
+2e2b84d  set the structure       (J-T scaffold: 332 files)
+3e5f857  add reference-image     (public/images/reference-image.jpg)
+```
 
-The README is a verbatim copy of the J-T starter's README. It states that the repo root *is* the generated-site scaffold and that the following must be authored:
-
-| README claim | Reality in this repo |
+| Check | Result |
 |---|---|
-| `src/pages/**/*.jsx` are the pages | Path does not exist |
-| `vendor/site-ui` vendored unchanged | Path does not exist |
-| `joorchin/models.json` defines models/permissions | Path does not exist |
-| `public/images/` + `joorchin/assets.json` for images | Path does not exist |
-| `pnpm install --frozen-lockfile --ignore-scripts`, `pnpm dev/test/build`, `pnpm export:joorchin/export:bundle` | No `package.json`, so **no command in the README can run** |
-| Platform entry files must not be modified | There are no platform entry files to protect |
+| File count on `main` | **333** tracked files |
+| `package.json` | `generated-site` v**1.0.117**, `packageManager: pnpm@12.3.4`, same scripts as upstream J-T |
+| `joorchin/project.json` | `{"contractVersion":1,"runtime":"native","scaffoldRevision":"3a3552ba744cd27890a2d49e7772f9d05207cdb254d89d301296fb0634612528"}` — **matches the upstream manifest exactly** |
+| Platform-owned manifest | `joorchin/contracts/native-scaffold.json` present (145 hashed files) |
+| Locked/editable split | identical to upstream: `src/App.jsx`, `src/api/**`, `src/lib/**`, `vite*.config.js`, `index.html`, `vendor/site-ui/**`, `public/fonts/**` are pinned; `src/pages/**`, `src/components/ui/**`, `src/styles/*`, `joorchin/*.json`, `public/images/**` are authored |
+| Pages present | `src/pages/Home.jsx` only (the scaffold's sample page — it must be replaced) |
+| Models | `joorchin/models.json` — one sample `inquiry` model (public create, read/update/delete denied) |
+| Assets | `joorchin/assets.json` → `sample`; `public/images/` → `sample.png` + `reference-image.jpg` (**the latter is undeclared**, see §2.3) |
+| Excluded from the repo | `node_modules/`, build output (normal `.gitignore`) |
+| Not present | `.env`, any app ID or credential file — the app ID is supplied out of band (§9) |
 
-**Consequence:** "Do not modify existing functionality" is trivially satisfied — there is nothing to modify — but it also means **every implementation step is blocked** until the scaffold exists. This is finding **A1**, the top risk in §7.
+**Consequence:** the earlier blocker is gone. What remains is (a) fast-forward/merge `main` into the working branch, (b) inject `VITE_APP_ID=6b0d60728d5ceb68dfe8d998` at build/run time, (c) install plugins on the app (§7 R3). The README's commands now apply to real files.
 
-### 2.3 The target architecture (verified upstream in `tahalahij/J-T`)
+### 2.2 README promises vs. reality (now reconciled)
+
+| README claim | `main` |
+|---|---|
+| `src/pages/**/*.jsx` are the pages | ✅ `src/pages/Home.jsx` present, router discovers it |
+| `vendor/site-ui` vendored unchanged | ✅ present (v0.1.8, `file:` dependency) |
+| `joorchin/models.json` defines models/permissions | ✅ present (sample `inquiry`) |
+| `public/images/` + `joorchin/assets.json` for images | ✅ present (`sample` declared; `reference-image.jpg` intentionally undeclared) |
+| `pnpm install --frozen-lockfile --ignore-scripts`, `pnpm dev/test/build`, `pnpm export:*` | ✅ `pnpm-lock.yaml` + all scripts present — **not yet executed by us** |
+| Platform entry files must not be modified | ✅ 145 files hash-pinned; `check:joorchin` enforces |
+
+### 2.3 The reference image (now available in-repo)
+
+`public/images/reference-image.jpg` — 109,420 bytes, 736 × 1104. Not "six app screens in a row": it is a **composite of a desktop landing page (header, hero, stats band, programs section) plus a three-screen mobile app triptych** for a fictional "STRONGER FITNESS" brand. The full transcription and the rules extracted from it are in **`DESIGN.md` §2**; that analysis corrected five earlier assumptions (red budget, photographic treatment, corner radii, hero composition, and the reference's own structure).
+
+Two asset-handling facts worth recording:
+
+- It is **not declared in `joorchin/assets.json`**, so `image('reference-image')` would throw — correct, because no page should use it.
+- It sits in `public/`, which Vite copies wholesale, so it **would ship in the published bundle**. Recommendation: relocate it to a non-published path (e.g. `docs/reference/`) before export. Not changed in this pass (no code or asset moves were requested).
+
+### 2.3 The architecture (verified in `origin/main`, identical to upstream `tahalahij/J-T`)
 
 The starter is a real, self-contained Vite/React scaffold with a hard split between **platform-owned** and **author-owned** files, enforced by a hash manifest.
 
@@ -126,40 +154,14 @@ Practical meaning for this project: **the entire design system is ours to write*
 
 **Build/export pipeline:** `check:joorchin` validates compatibility and scaffold hashes; `export:joorchin` and `export:bundle` independently rebuild at `/` **and** `/app/joorchin-compat/` before emitting a source tarball and a full bundle (`manifest.json`, `app.json`, `entities.json`, nested `source.tar.gz`). Joorchin re-validates on import with its own trusted copy — editing the local checker cannot bypass it.
 
-### 2.4 The visual reference
+### 2.4 Brand assets
 
-**Access result (repeatable failure, documented so it is not retried blindly):**
+- **Logo:** none. No `.svg`/`.png`/`.ai` in the repo. The Instagram avatar is neither downloadable here nor licensed to us. `DESIGN.md` §5.3 ships a *typographic lockup* (`DOT` / `GYM` + red square) until an owned file exists.
+- **Photography:** none. `public/images/` contains only the scaffold's `sample.png` and the design reference.
+- **Icons:** lucide + `@iconify/react` + `@keyline-icons/react` ship with the scaffold.
+- **Brand facts that do exist** (Instagram, public profile): name "باشگاه بدنسازی دات" / `@dot__gym`; phone `09333305509`; address Lahijan, Kamarbandi, opposite the new terminal, inside the alley; coordinates `37.209896, 50.028282`; hours **08:00–22:00**; ~2,431 followers; bodybuilding content with a strong women's-training emphasis (`#باشگاه_بانوان`); most recent posts Sep 2026.
 
-| Attempt | Result |
-|---|---|
-| `fetch_page` on `i.pinimg.com/736x/df/1b/24/df1b2492f83a3f2709f13aee3c19248c.jpg` | HTTP 500 |
-| `curl` / `urllib` on the same URL | TLS handshake closed (EOF), HTTP 000 — `i.pinimg.com` not reachable from the sandbox egress allowlist |
-| `r.jina.ai` text-extraction proxy of the same URL | **Success**, returned image caption |
-| `i.pinimg.com/originals/…` variant | Failed to fetch |
-| `in.pinterest.com/pin/...` page | HTTP 403 |
-
-**Recovered metadata (verbatim):**
-
-> "df1b2492f83a3f2709f13aee3c19248c.jpg — Six designed mobile screens for stronger fitness app in a row"
-
-Independent corroboration for the same pin ("Gym ui design"):
-
-> "A collage of six smartphone screens displaying a fitness app interface. The top left screen shows a motivational message: 'BE HEALTHY BE STRONGER BE YOURSELF' with options to 'Join Now' or 'Log In.' The top right screen features a profile section with a photo, name, and progress indicators."
-
-**What that reliably tells us** (and what it does not):
-
-- Reliable: the reference is a **six-screen mobile app UI collage**, not a desktop website; the composition is a *set of app screens in a row*; the copy register is **imperative, uppercase, motivational** ("BE HEALTHY / BE STRONGER / BE YOURSELF"); the acquisition pattern is **Join Now vs Log In as the primary fork**; a **profile screen with photo, name, and progress indicators** is part of the system.
-- Not reliable: exact colours, typeface, spacing, corner radii, imagery treatment, iconography. I did **not** see these pixels.
-- Consequence for `DESIGN.md`: the *structural* borrowings (mobile-first composition, oversized uppercase display type, dual CTA fork, progress/profile module, screen-row-as-hero) are grounded in evidence; the *palette* comes from the explicit brief (black/white/red); the *specific values* (hex, type scale, radii) are our original system, clearly labelled as such. Pixel-matching the reference is deferred until the file is in the workspace.
-
-### 2.5 Brand assets
-
-- **Logo:** none. No `.svg`/`.png`/`.ai` anywhere in the repo. The Instagram avatar is not downloadable here and is not licensed to us by default.
-- **Photography:** none.
-- **Icons:** none app-specific (lucide ships with the scaffold).
-- **Brand facts that do exist** (Instagram, public profile): name "باشگاه بدنسازی دات" / @dot__gym; phone `09333305509`; address Lahijan, Kamarbandi, opposite the new terminal, inside the alley; coordinates `37.209896, 50.028282`; hours **08:00–22:00**; ~2,431 followers; content is bodybuilding with a strong women's-training emphasis (`#باشگاه_بانوان`), coaches, equipment and motivational reels; most recent posts Sep 2026.
-
-**Implication:** a photography-led, Instagram-styled identity is the obvious direction, but it cannot be built from stolen thumbnails and cannot be *invented* either. Asset procurement is a hard dependency (§9, Q4).
+**Implication:** the reference gives us the *system* (composition, type behaviour, red usage, card grammar) but **no usable brand imagery**. Photography-first sections remain blocked on owner-supplied, licence-cleared assets (Q-B), and the design must degrade to type + hairlines + the dot motif without looking unfinished.
 
 ---
 
@@ -317,8 +319,8 @@ If/when the scaffold is restored, we get all of the following for free and shoul
 
 | # | Risk | Severity | Evidence | Mitigation |
 |---|---|---|---|---|
-| **R1** | **Repo is empty; the README describes a scaffold that is not here.** No command in the README can run. | **Blocker** | `git ls-files` → README only | Restore the J-T scaffold (option A/B, §9 Q1) before anything else |
-| **R2** | **No Joorchin app identity.** `VITE_APP_ID` is unset, so every write path is disabled (the sample `Home.jsx` literally disables its submit button when `VITE_APP_ID` is missing) and `image()` cannot resolve tenant assets. | **Blocker** | J-T `Home.jsx`, `src/lib/images.js` | Create/connect a Joorchin **website** app; inject `VITE_APP_ID` |
+| **R1** | **Resolved, with a sequencing caveat:** the scaffold lives on `main`, not on this working branch. Implementing here before merging would stack pages on a repo with no router, no client and no `package.json`. | Low (mechanical) | `git ls-tree origin/main` → 333 files; working tree → docs only | Bring `main` into the working branch as step 0, then `pnpm install` |
+| **R2** | **App identity known but not wired.** App ID `6b0d60728d5ceb68dfe8d998` exists in Studio; nothing in the repo sets `VITE_APP_ID`, so writes stay disabled and `image()` cannot resolve tenant assets until it is injected. | High | `Home.jsx` gates on `VITE_APP_ID`; `src/lib/images.js` | Inject `VITE_APP_ID` for `dev`/`build`; verify with one real entity write |
 | **R3** | **No plugin install verified.** `enabledPlugins` are all `false` in the starter snapshot; bookings/auth/ecommerce are inert until installed on the app. | High | `src/config/plugins.js`; `.joorchin/AUTH.md` ("Install the auth plugin before importing its client") | Install `bookings` (+`auth`, optionally `ecommerce`) on the app; re-verify |
 | **R4** | **No live verification of any endpoint.** All capability claims are contract-level. Prior art documents real defects (e.g. `booking_credit` / `booking_event_registration` not registered in Mongo on real deployments). | High | `inorth-clinic-booking/FEATURES.md` notes | Smoke-test each used endpoint against the real app before UI sign-off |
 | **R5** | **Adopting the public SDK alongside the delivered transport** would double token storage/refresh and break `getAuthHeaders()` precedence. | Medium | Root `package.json` has no SDK dep; both store `joorchin_user_token:*` | Use `@/api/*` only; do not add `@joorchin/client-sdk` |
@@ -326,7 +328,7 @@ If/when the scaffold is restored, we get all of the following for free and shoul
 | **R7** | **Preview vs published base path.** Absolute `/images/...` or `/foo` links 404 under `/app/<appId>/`. | Medium | J-T `docs/FINDINGS.md` defect #4; `vite.config.js` `base` | Use `image()`, `BASE_URL`, `<Link>` from react-router |
 | **R8** | **Image key lifecycle.** `image(key)` throws if the key is undeclared or the app hasn't imported the asset (`joorchin-assets.generated.json` mismatch). | Medium | `src/lib/images.js` | Declare every image in `joorchin/assets.json` in the same commit as the file; only reference imported keys |
 | **R9** | **No brand assets, and no licence to Instagram media.** Building photography-first without owner-supplied files means placeholder/stock — which the brief forbids quietly doing. | High | Repo has zero assets; IG images are not ours | Get logo + photo pack (or written permission); design must degrade gracefully to type/graphic-only sections |
-| **R10** | **Visual reference not pixel-verified.** Design decisions risk diverging from what the owner approved. | Medium | §2.4 | Upload the JPG; validate the first built screen against it before mass-producing pages |
+| **R10** | **Reference fidelity.** `DESIGN.md` §2 now matches the actual composite, but two divergences remain by necessity: no condensed display font is shipped (R18) and no licensed photography exists (R9). | Medium | `DESIGN.md` §2.3/§2.5 | Sign off `DESIGN.md` §2, then compare the first built hero against the JPG side by side |
 | **R11** | **Membership/payment gap.** The most commercially important flow (sell a membership online) has no verified site-facing endpoint. A cheat using `services/:id/package/purchase` may mint credits without payment. | High | §5.5 | Do **not** ship a fake purchase flow. Launch with "reserve / enquire / pay at the desk" and document the required backend feature |
 | **R12** | **Persian date/time handling.** Slots are ISO timestamps; there is **no Jalali library** in dependencies. | Medium | `package.json`; bookings `startsAt` | Use `Intl.DateTimeFormat('fa-IR', {calendar:'persian', timeZone:'Asia/Tehran'})`; format Persian digits; no new dependency |
 | **R13** | **Guest booking identity.** Guest bookings ride on `x-booking-session` in `localStorage`; clearing storage orphans "my bookings". | Medium | `src/api/plugins/bookings.js` | Always offer OTP sign-in for members; explain guest-session scope in UI copy |
@@ -334,6 +336,8 @@ If/when the scaffold is restored, we get all of the following for free and shoul
 | **R15** | **Bundle weight.** `framer-motion` + `recharts` + Radix already in the bundle; heavy hero video/3D would hurt a mobile-first audience on Iranian mobile networks. | Medium | `package.json` | CSS-first motion, `prefers-reduced-motion`, no autoplay video above the fold, lazy-load charts |
 | **R16** | **Preview tier instability is documented upstream.** `docs/FINDINGS.md` records a dev case where the import job reported `ready` while every module failed with 500, and a ~2m15s failure tail. | Low-Med | J-T `docs/FINDINGS.md` P1–P3 | Treat "preview renders + one real write succeeds" as the readiness gate, not "ready" |
 | **R17** | **Content authority.** All copy is Persian and brand-specific (women's training emphasis, hours, address). | Medium | Instagram | Owner signs off copy; no machine-translated tone |
+| **R18** | **No condensed display face.** The reference's heavy condensed grotesque is not among the shipped families, and `public/fonts/**` is hash-pinned, so matching it needs an approved, licensed addition. | Low | `public/fonts/catalog.json`; `native-scaffold.json` | Ship the Montserrat/Estedad approximation (`DESIGN.md` §5.2) or get Q-F approved |
+| **R19** | **Reference image would ship publicly.** `public/images/reference-image.jpg` is copied into the build although no page uses it. | Low | `public/` is copied wholesale by Vite | Move to a non-published path before export (`DESIGN.md` §2.6) |
 
 ---
 
@@ -394,7 +398,7 @@ Notable omissions by design: no `/shop`, no `/admin`, no member workout logbook,
 
 | Phase | Scope | Exit gate |
 |---|---|---|
-| **P0 — Preconditions** | Scaffold restored; app created and connected; `VITE_APP_ID` present; plugins installed; assets + reference delivered; endpoint smoke tests | `pnpm install/dev/check/build` green; one real entity write and one real booking succeed |
+| **P0 — Preconditions** | Merge `main` into the working branch; inject `VITE_APP_ID=6b0d60728d5ceb68dfe8d998`; confirm installed plugins; confirm API origin; logo + photo pack; relocate the reference image out of `public/` | `pnpm install/dev/check/build` green; one real entity write and one real booking succeed |
 | **P1 — Foundations** | Design tokens, typography, layout/chrome, primitives theming, 404/error/loading patterns, SEO defaults | Lighthouse a11y ≥ 95; no locked file touched; `pnpm check:joorchin` green |
 | **P2 — Marketing surface** | Home, Programs(+detail), Coaches(+detail), About, Gallery, FAQ, Contact | All four states implemented; content signed off |
 | **P3 — Booking** | Schedule, Book wizard, Book/[slotId], guest + member paths, confirmation, cancellation | Real booking created and cancelled on the live app |
@@ -407,10 +411,10 @@ Notable omissions by design: no `/shop`, no `/admin`, no member workout logbook,
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| **Q1** | How does the scaffold get restored? | **A)** Copy the public `tahalahij/J-T` scaffold (matching `scaffoldRevision 3a3552ba…`, v1.0.117) into this repo; **B)** the owner creates the DOT GYM app in Joorchin Studio from the template and connects this repo/source; **C)** owner supplies the exact scaffold zip their app was generated with | **B then A**: the app's own generated scaffold guarantees hashes match. Never hand-write the scaffold. |
-| **Q2** | Joorchin app identity | Provide `VITE_APP_ID`, API origin (default `https://api.joorchin.ai`), plugin list | Needed for any write path; nothing fake will be substituted |
+| **Q1** | ~~How does the scaffold get restored?~~ **Answered:** the owner pushed the J-T scaffold to `main` (`2e2b84d`), `scaffoldRevision 3a3552ba…` matching upstream. | — | Merge/ff `main` into the working branch as step 0; do not re-copy or hand-edit the scaffold |
+| **Q2** | ~~Joorchin app identity~~ **Answered:** app ID `6b0d60728d5ceb68dfe8d998`. | Still needed: API origin if not the default `https://api.joorchin.ai`, and the plugin set actually installed on the app | Nothing fake will be substituted; writes stay disabled until the ID is injected |
 | **Q3** | Scope of staff tooling | **A)** No staff panel in the site (ops in Joorchin Studio/Telegram); **B)** a gated `/admin` panel using `@/api/backoffice/*` | **A** for phase 1–4; revisit after member area ships |
-| **Q4** | Assets & reference | Upload the Pinterest JPG, the logo file, and a photo pack (or written permission for specific Instagram posts) | Without these, hero/gallery sections must be typographic-only |
+| **Q4** | Assets — reference **received**; still needed: logo file + photo pack (or written permission for specific Instagram posts) | Hero imagery, gallery, coach cards, OG image | Without them those sections stay typographic (type + hairlines + dot motif), never grey placeholders |
 | **Q5** | Commercial model | Which is true: per-session pricing, monthly memberships, punch cards, or "call us"? | Determines whether `/membership` is an enquiry page or a checkout — no invented checkout |
 
 **What I will not do regardless of answers:** invent endpoints, ship mock data behind a real-looking UI, present a credit-granting route as a paid purchase, edit hash-pinned files, or claim a feature is verified when only its contract exists.
@@ -421,10 +425,12 @@ Notable omissions by design: no `/shop`, no `/admin`, no member workout logbook,
 
 | Claim area | File / URL |
 |---|---|
-| Repo contents, commit, branch | local `git ls-files`, `git log`, `git status`; `README.md` |
+| Repo contents, commits, branches | local `git ls-files`, `git log`, `git status`; `git ls-tree -r origin/main`; commits `a0b5c21`, `2e2b84d`, `3e5f857` |
+| In-repo scaffold identity | `origin/main`: `package.json` (v1.0.117), `joorchin/project.json` (`scaffoldRevision 3a3552ba…`), `joorchin/contracts/native-scaffold.json` |
+| Joorchin app identity | App ID `6b0d60728d5ceb68dfe8d998`, supplied by the owner from Joorchin Studio |
 | Scaffold inventory, stack, scripts, hash manifest | `github.com/tahalahij/J-T`: `package.json`, `joorchin/contracts/native-scaffold.json`, `src/App.jsx`, `src/api/*`, `src/lib/images.js`, `src/config/*`, `src/styles/tokens.css`, `.joorchin/AUTH.md`, `docs/{REPOSITORY_CONTRACT,JOORCHIN_INTEGRATION,FINDINGS,FLOW}.md`, `AGENTS.md`, `START_HERE.md` |
 | Page/route rules | locked `src/App.jsx` header contract |
 | API surface and schemas | `@joorchin/client-sdk@0.3.2` (npm): `dist/types/**` (`sdk`, `site-api`, `auth`, `entities`, `bookings`, `functions`, `integrations`, `plugins`, `session`, `contracts/schemas/{bookings,core-auth,core-user,core-entity,core-payment,gallery,ecommerce,iranian-mobile}`), `dist/sdk.js` route extraction |
 | Brand facts | `instagram.com/dot__gym` public profile |
-| Visual reference metadata | `r.jina.ai` extraction of the pinimg URL + Pinterest pin "Gym ui design" description |
+| Visual reference (now in-repo) | `public/images/reference-image.jpg` (736 × 1104) on `main`; earlier metadata via `r.jina.ai` on the pinimg URL and the Pinterest pin description |
 | Prior-art defects | `github.com/fardad-maboudi/inorth-clinic-booking` (`FEATURES.md`, `README.md`, `DESIGN.md`) |

@@ -15,9 +15,9 @@ This is a **specification**, not a description of shipped code. Three kinds of s
 |---|---|
 | **Evidence** | Directly observed — Instagram profile facts, the recovered reference-image metadata, the scaffold's token/typography constraints, computed WCAG ratios |
 | **Decision** | A design choice made here, justified, and open to the owner's approval |
-| **Pending** | Blocked on a missing input (reference pixels, logo file, photography, women-only/mixed session policy) |
+| **Pending** | Blocked on a missing input (logo file, photography, women-only/mixed session policy, pricing model) |
 
-Everything numeric in the token tables is a **Decision** unless flagged. The palette is built from the brief's black / white / red, not sampled from the reference (whose pixels we could not obtain — see §2.5).
+Everything numeric in the token tables is a **Decision** unless flagged. The palette comes from the brief's black / white / red; the reference (§2) confirms its *register* — black canvas, red display type, hairline structure — rather than supplying hex values, which were sampled from the brief.
 
 ---
 
@@ -69,44 +69,63 @@ Everything numeric in the token tables is a **Decision** unless flagged. The pal
 
 ---
 
-## 2. Reading the visual reference
+## 2. The reference, read properly
 
-### 2.1 What we could and could not retrieve (Evidence)
+### 2.1 What the file actually is (Evidence)
 
-The reference `https://i.pinimg.com/736x/df/1b/24/df1b2492f83a3f2709f13aee3c19248c.jpg` is **not fetchable from this environment** (TLS-blocked; `fetch_page` → 500, `curl`/`urllib` → TLS EOF/000, Pinterest page → 403). Only its metadata was recoverable, via a text-extraction proxy and the pin's own description:
+`public/images/reference-image.jpg` — 109 KB, 736 × 1104. It is **not** "six app screens in a row" (that Pinterest caption was misleading). It is a **composite of a desktop landing page and three mobile app screens** for a fictional brand called **STRONGER FITNESS**:
 
-> "Six designed mobile screens for stronger fitness app in a row"
->
-> "A collage of six smartphone screens displaying a fitness app interface. The top left screen shows a motivational message: 'BE HEALTHY BE STRONGER BE YOURSELF' with options to 'Join Now' or 'Log In.' The top right screen features a profile section with a photo, name, and progress indicators."
+1. **A website hero**: black header, oversized two-beat headline, dual CTA, one large photograph, a four-item stats band underneath.
+2. **A programs section**: an editorial column beside four portrait training cards.
+3. **A mobile app triptych** on a light-grey band: onboarding, a programs list, a dashboard.
 
-### 2.2 What that licenses us to borrow (Evidence-based)
+### 2.2 Transcription (verbatim structure)
 
-1. **Mobile-screen composition as a design language** — the hero is a *row of app screens*, i.e. the brand is expressed through product-like UI cards, not a stock photo collage.
-2. **Oversized uppercase display type carrying a motivational imperative** in three beats (BE HEALTHY / BE STRONGER / BE YOURSELF → three-line Persian equivalent).
-3. **A two-CTA acquisition fork** (Join Now / Log In) as the primary hierarchy — mirrored here as `شروع کن` / `ورود اعضا`, which maps exactly onto our two real journeys (guest booking, member account).
-4. **A profile module with photo, name and progress indicators** as a first-class component — mirrored as the member hub (profile + upcoming session + credit balance).
-5. **Screen cards with data on them**: the reference shows product UI, not brochure pages. Our cards must likewise carry real numbers (ظرفیت، ساعت، مربی، تعداد جلسه).
-
-### 2.3 What we explicitly do **not** borrow
-
-- **Colours and typeface**: unknown. We use the brief (black / white / red) and shipped fonts.
-- **App-store chrome** (status bars, iOS tab bars, phone frames): a website is not an app mockup. We take the *language*, not the bezel. No fake device frames.
-- **Copy**: the English motivational line is not translated verbatim; the Persian line is written for this gym.
-
-### 2.4 Translation from "six mobile screens" to a website (Decision)
-
-| Reference device | Website translation |
+| Element | Reference |
 |---|---|
-| Row of six app screens | Home hero: **one dominant composition** — a 2-up/3-up staggered "screen card" cluster on desktop (live: next session, this week's schedule, your credits); a single swipeable card stack on mobile. Cards contain **real data** when available, and are typographic when not. |
-| Join Now / Log In fork | Header CTA + hero dual CTA + mobile action bar, consistently in the same order and colours |
-| Motivational 3-beat headline | Hero H1 in three lines, each line revealing in sequence |
-| Profile + progress indicators | `/account` hub: avatar/name, next booking, credit balance as a **ring or bar with a real number** — never a decorative fake percentage |
-| Six screens = a system | Every page is built from the same 6-ish section archetypes (§11), so the site reads as one product |
+| Header | black bar, no border; stacked wordmark `STRONGER` / `FITNESS` (tiny, letterspaced) at inline-start; uppercase nav `HOME · ABOUT · PROGRAMS · TRAINERS · PRICING · CONTACT` at 12–13px, letterspaced; **active item marked by a red underline**; a red rectangle `JOIN NOW` at inline-end |
+| Hero headline | `TRAIN HARD.` in white, then `STAY STRONG.` **in red** — two lines, very heavy condensed uppercase, tight leading, **each line ending with a period** |
+| Hero body | "Build strength, boost confidence, become your best self." — two short lines, light grey, ~15px |
+| Hero CTAs | red rectangle `GET STARTED →`; secondary is a **ghost** with an outlined circular play glyph, `WATCH VIDEO` |
+| Hero media | one dark photograph of a man mid-curl, occupying the inline-end half, bleeding to the top and the outside edge; desaturated, shadows crushed to black, skin warm |
+| Stats band | dark raised panel directly under the hero, four items separated by hairlines: icon + `200+ WORKOUTS`, `50+ EXPERT TRAINERS`, `10K+ ACTIVE MEMBERS`, `24/7 OPEN GYM`; number large/bold, label tiny uppercase letterspaced grey |
+| Programs section | inline-start: red uppercase eyebrow `TRAIN YOUR WAY`, headline `STRONGER EVERY DAY` (two lines, white), grey paragraph, red `EXPLORE PROGRAMS →`. Inline-end: **four vertical 3:5 photo cards** side by side, bottom gradient, uppercase title (`STRENGTH`, `HIIT`, `YOGA`, `ENDURANCE`), a hairline, then one line of grey description |
+| App band | **light grey** full-width band containing three phone frames: (a) onboarding — same headline, red `GET STARTED`, a `BREAK BARRIERS` content card with a play affordance; (b) programs list — filter tabs `ALL / STRENGTH / HIIT / YOGA` with the active tab underlined in red, then rows of thumbnail + uppercase title + level + minutes; (c) dashboard — `WEEKLY PROGRESS 75%` in large type, a **red line chart with point markers** over `M T W T F S S`, an activity triplet (`WORKOUTS 12`, `CALORIES 3,450`, `DURATION 8h 20m`), an `UPCOMING WORKOUT` card with a red `START NOW`, and a bottom tab bar whose active tab is red |
 
-### 2.5 Pending
+### 2.3 Rules extracted — adopted (Decision)
 
-- **Exact pixel fidelity** requires the JPG in the workspace (drag it in, or paste a screenshot). Until then, §2.2 is the contract and the values below are our system.
-- Several Pinterest-adjacent images were reviewed only to calibrate genre (dark UI, red/white/black fitness kits); **none of them is the reference and none is used as an asset.**
+1. **Two-beat headline, second beat red, lines end with a period.** This is the brand's signature and it is fully portable to Persian (§5.4).
+2. **Black is the canvas; photography supplies all texture.** No decorative backgrounds, no patterns behind text.
+3. **Red is type and action, never wallpaper.** Red appears as display text, one filled button per band, the active nav underline, the chart line, and status dots.
+4. **Rectangles, not pillows.** Buttons and cards are near-square (2–6px); pills only for small status/timetable chips.
+5. **Micro-labels are uppercase, letterspaced, tiny (10–11px) and grey** — and numbers are the loud element beside them.
+6. **Hairlines and one-step surface elevation** carry structure; there are no soft shadows.
+7. **Counting is a first-class visual**: `icon · big number · small uppercase label` in a row, with hairline dividers.
+8. **Exactly one light band** among the dark ones, used for "product" content (in the reference: the app screens; here: the member-area preview / plan comparison).
+9. **Photography shows real training action** — a lift in progress, not an empty room or a posed smile.
+
+### 2.4 Rules we adapt rather than copy (Decision)
+
+- **Uppercase is Latin-only.** Persian has no case, so the "shout" comes from weight (700), scale, a red second line, a full stop, and tight leading — not from case. Eyebrows in Persian get a red rule + 700 weight instead of letterspacing (letterspacing breaks Persian joining).
+- **The reference's condensed, industrial grotesque is not in the shipped font set.** Families available offline are geometric/neo-grotesque (Estedad, Montserrat, Sora, Outfit, Manrope, Cairo, Poppins…); none is condensed. We approximate with heavy weight + negative tracking (§5.1) and record it as a known divergence. Matching it exactly would require adding a licensed woff2 — an approval item, because `public/fonts/**` is hash-pinned (AUDIT §2.3).
+- **No invented statistics.** `200+`, `10K+`, `24/7` are marketing claims in the mock. Our stat band only carries facts we can defend: `۸–۲۲` hours, `۷` days, number of coaches/programs from the API, phone number. No fabricated member counts or ratings.
+- **No fake device frames.** We do not draw phones on the website. The reference's screens become *real pages*; the home page shows one live "next session" card instead of a mockup.
+- **Nav labels follow our real routes** (`خانه · کلاس‌ها · برنامه هفتگی · مربیان · گالری · تعرفه · تماس`), in the reference's order logic: identity → what you can do → who teaches → what it costs → how to reach.
+
+### 2.5 Assumptions the reference corrects (recorded, so they are not re-introduced)
+
+| Earlier draft assumption | Corrected to |
+|---|---|
+| Red budget ≤10%, never large display text | Red is **allowed and expected as large display text** (the second headline beat) and as one filled button per band; keep it off body copy and never as a background wash |
+| Photography treated with a red duotone | Photography is **desaturated, near-mono, black-crushed**; red belongs to type and UI, not to the image |
+| Rounded, pill-friendly components | Rectangular, 2–6px radii; pills reserved for status and time chips |
+| Hero = a cluster of UI cards | Hero = **copy inline-start / full-bleed photograph inline-end**, with the stats band beneath |
+| Reference = six app screens | Reference = desktop landing page + three app screens |
+| Light bands only for legal/long-form | One light band is a **compositional device** for product-like content |
+
+### 2.6 Asset handling note (Evidence + Decision)
+
+`public/images/reference-image.jpg` is **not declared in `joorchin/assets.json`**, so `image()` cannot resolve it and no page can reference it — correct, since it is a design reference, not site content. However, everything in `public/` is copied into the build, so it would ship as a public file. Recommendation: move it to a non-published location (e.g. `docs/reference/`) once implementation starts, and keep `public/images/` for declared, licence-cleared photography only.
 
 ---
 
@@ -115,7 +134,7 @@ The reference `https://i.pinimg.com/736x/df/1b/24/df1b2492f83a3f2709f13aee3c1924
 ### 3.1 Statement
 
 > **Black room. White light. One red line.**
-> The site behaves like the gym at 8pm: dark, high-contrast, warm-lit metal, one red strip of light along the floor. Type is big and physical. Photography is duotone and grainy. Nothing decorative that isn't load-bearing.
+> The site behaves like the gym at 8pm: black, high-contrast, warm skin against crushed shadows, one line of red type. Headlines are physical and two-beat; photographs are desaturated and grainy; red is saved for the sentence that matters. Nothing decorative that isn't load-bearing.
 
 ### 3.2 Three pillars
 
@@ -123,11 +142,11 @@ The reference `https://i.pinimg.com/736x/df/1b/24/df1b2492f83a3f2709f13aee3c1924
 2. **Red is a signal, not a surface.** Red marks *the one action*, the active state, and the progress. Red never becomes a background wash behind body text.
 3. **Proof over promises.** Real hours, real address, real coaches, real capacity, real prices. Empty states are honest ("برنامه این هفته هنوز منتشر نشده") rather than filled with invented content.
 
-### 3.3 Art direction for photography (Pending — needs owner assets)
+### 3.3 Art direction for photography (Pending — needs owner assets; treatment confirmed by the reference)
 
-- **Treatment:** duotone in `#0A0A0B` → `#E10600`, contrast +18%, highlight rolloff, subtle 6–10% film grain, black vignette at 15%.
-- **Subjects:** hands on knurled bars, chalk, plates stacked, a coach correcting a lift, the room's red light strip, a member mid-set. Faces only with consent.
-- **Framing:** 4:5 portrait for coaches, 3:2 for space/equipment, 1:1 for crops in mosaics. Never crop a person at a joint.
+- **Treatment:** **desaturated near-mono** (saturation 15–25%), contrast +18%, shadows crushed to `#0A0A0B`, highlights rolled off, warm skin retained, 6–10% film grain, 15% edge vignette. Red is **not** applied to photographs (reference and brand both keep red for type/UI).
+- **Subjects (from the reference's grammar):** a lift in progress — curl, squat, ropes, sled, sprint; hands on knurled bars, chalk, stacked plates; a coach correcting a lift. Action over posing. Faces only with consent.
+- **Framing:** **3:5 / 4:5 portrait** for the program and coach cards (the reference's 4-across portrait strip), 3:2 for the hero and space shots, 1:1 for mosaic crops. Never crop a person at a joint; keep the movement inside the frame with headroom for the gradient and title.
 - **What to avoid:** stock "generic smiling gym", mirror selfies, HDR gym collages, watermarked Instagram screenshots (also a licensing problem — see AUDIT R9).
 - **Fallback while assets are missing:** type-only sections on black with the dot-matrix motif (§4.7) and a red rail. A missing photo must never become a grey placeholder box in production.
 
@@ -149,7 +168,7 @@ Seeded from the brief's red, tonal steps tuned for AA on both black and white.
 | `--color-brand-500` | `#EE2318` | Hover fill of primary button |
 | **`--color-brand-600`** | **`#E10600`** | **Core brand red**: primary button, active tab, focus ring, rail |
 | `--color-brand-700` | `#B00400` | Red **text** on white, pressed state |
-| `--color-brand-800` | `#8F0300` | Deep gradient end, duotone shadow |
+| `--color-brand-800` | `#8F0300` | Deep gradient end, chart line shadow |
 | `--color-brand-900` | `#6B0200` | Overlay tint on photography |
 | `--color-brand-950` | `#3D0100` | Deepest wash, footer accent |
 
@@ -230,16 +249,20 @@ Booking statuses map as: `confirmed` success, `pending` warning, `cancelled`/`no
 
 ### 4.5 The red budget (Decision)
 
-**≤ 10% of any viewport may be red**, with these exceptions: a full-width CTA band, the booking-confirmation band, and a single hero accent. Rationale: the strongest possible CTA is one that appears rarely; if everything is red, nothing is.
+**Red is a type and action colour, not a surface colour.** The reference spends red on: the second line of the hero headline, one filled button per band, the active nav underline, the chart line, and status dots — and never on body copy or a background wash.
 
-Red may appear as: primary button fill, active tab underline, 2px card rail, focus ring, progress fill, one accent word in the hero, confirmation band.
-Red may **not** appear as: body text, a full-page background, an image tint over a face, more than one filled red button per section.
+Budget: **≤ 20% of a viewport**, and at most **one filled red button per band**. A full-width red CTA band and the booking-confirmation band are the two permitted full-red surfaces (both use white text at 4.97:1).
+
+Red may appear as: **large display text (≥28px)**, primary button fill, active nav/tab underline, 2px card rail, focus ring, progress and chart stroke, status dots, confirmation band.
+Red may **not** appear as: body copy, small text on black (3.98:1 — see §4.3), a page background behind text, or a photograph tint.
 
 ### 4.6 Gradients, overlays, texture (Decision)
 
-- `dg-gradient-floor`: `linear-gradient(180deg, rgba(225,6,0,0) 0%, rgba(225,6,0,0.35) 100%)` — the "red light strip" under hero/CTA bands.
+- `dg-gradient-card`: `linear-gradient(180deg, rgba(10,10,11,0) 35%, rgba(10,10,11,0.92) 100%)` — the reference's card treatment: photo on top, title and description sitting in the gradient.
+- `dg-gradient-hero`: `linear-gradient(90deg, #0A0A0B 0%, rgba(10,10,11,0.85) 38%, rgba(10,10,11,0) 72%)` — lets the hero photograph bleed in from the inline-end without hurting headline contrast.
 - `dg-overlay-photo`: `linear-gradient(180deg, rgba(10,10,11,0) 30%, rgba(10,10,11,0.85) 100%)` for text over images.
-- Grain: 6% opacity SVG noise, `pointer-events:none`, never over body text.
+- Grain: 6% opacity SVG noise, `pointer-events:none`, over photographs only — never over body text.
+- One **red hairline** (1–2px) may separate two bands, echoing the reference's underlines; it is the only decorative red line allowed.
 - **No glassmorphism** (it fights the industrial tone and hurts contrast on cheap screens).
 
 ### 4.7 The dot motif (Decision — brand tie-in without a logo)
@@ -254,15 +277,18 @@ Red may **not** appear as: body text, a full-page background, an image tint over
 
 | Role | Family | Why |
 |---|---|---|
-| Display / headings / numerals | **Estedad** (500, 700) | Geometric, modern, slightly condensed — reads as "athletic" without a novelty face. Ships Arabic **and** Latin subsets, so the `DOT GYM` wordmark and the numerals share the same voice. |
+| Display / headings / numerals (Persian + figures) | **Estedad** (500, 700) | Geometric, modern — reads as "athletic" without a novelty face. Ships Arabic **and** Latin subsets, so Persian headlines and the numerals share one voice. |
+| Latin display & micro-labels (wordmark, `DOT GYM`, uppercase eyebrows, `EN` crumbs) | **Montserrat** (700, 800) | Closest shipped approximation of the reference's heavy grotesque caps; the scaffold already exposes `--font-montserrat`. Still **not condensed** — see the divergence note below. |
 | Body / UI | **Vazirmatn** (variable 100–900) | Best Persian screen legibility at small sizes, correct Persian glyph shapes, variable weight for fine hierarchy. |
 | Fallback | `system-ui, Tahoma, sans-serif` | Tahoma keeps Persian readable if a woff2 fails; **never Inter/Roboto for Persian body text.** |
 
-Token wiring: `--font-heading: var(--font-estedad); --font-body: var(--font-vazirmatn);` (the scaffold exposes exactly these two hooks; defaults are Vazirmatn).
+Token wiring: `--font-heading: var(--font-estedad); --font-body: var(--font-vazirmatn);` (the scaffold exposes exactly these two hooks; defaults are Vazirmatn). Latin display and micro-labels use the existing `--font-montserrat` token directly (`font-family: var(--font-montserrat)`), so no new `@font-face` is required.
 
 ### 5.2 Type scale (Decision)
 
 Persian needs taller line-heights than Latin (+0.15 to +0.25). Values are fluid but bounded so the mobile view never wraps a headline into four lines.
+
+**Condensed-type divergence (Decision):** the reference sets its headlines in a heavy *condensed* grotesque; no shipped family is condensed. We compensate with weight 700–800, tracking `-0.02em` (Latin display) and generous scale. Matching it exactly needs an added licensed woff2 (Oswald / Barlow Condensed / Archivo), which is an approval item because `public/fonts/**` is hash-pinned.
 
 | Role | Size | Line-height | Weight | Tracking | Notes |
 |---|---|---|---|---|---|
@@ -285,11 +311,38 @@ Persian needs taller line-heights than Latin (+0.15 to +0.25). Values are fluid 
 - Headings use `text-wrap: balance`; paragraphs `text-wrap: pretty` where supported, with graceful fallback.
 - Minimum rendered size on mobile: **13px** for secondary text, 15px for body. Nothing smaller than 12px anywhere.
 
-### 5.3 Wordmark treatment (Decision)
+### 5.3 Wordmark treatment (Decision — modelled on the reference)
 
-`DOT GYM` in Estedad 700, uppercase, tracking `+0.02em`, with the **dot in red**: `DOT` + `GYM` set white, and a 0.22em red square (not circle) aligned to the baseline of the final letter — a plate, not a bullet. Persian lockup beside it: `باشگاه دات` in Vazirmatn 700 at 0.72× the Latin cap height, separated by a 1px dotted rule.
+The reference stacks a large wordmark over a tiny letterspaced sub-word (`STRONGER` / `FITNESS`). We do the same:
 
-This is a **typographic lockup, not a logo** — it is what we ship until an owned logo file exists (Pending, Q-B).
+```
+DOT▮          ← Montserrat 800, tracking +0.01em, 22–26px, white; the final dot is a red square (0.2em)
+G Y M         ← Montserrat 500, 0.62em of the above, tracking +0.3em, uppercase, `--muted-foreground`
+```
+
+- The red square is a **plate, not a bullet** — flat, square, optically aligned to the cap-height baseline.
+- Persian lockup, used where the header is Persian-only: `باشگاه دات` (Vazirmatn 700, 0.72× Latin cap height) with the same red square before it.
+- Minimum sizes: header 20px, footer 24px, print/OG 48px. Never outline, never gradient, never add a dumbbell glyph.
+- This is a **typographic lockup, not a logo** — it ships until an owned logo file exists (Pending, Q-B), and the red square carries over into any future mark.
+
+### 5.4 The two-beat headline (Decision — the brand's core copy device)
+
+The reference's signature is a two-line headline where the **second line is red** and both lines end with a period. Persian has no uppercase, so the device is rebuilt from weight, scale and colour:
+
+| Beat | Treatment | Example (برای تأیید) |
+|---|---|---|
+| Line 1 | Vazirmatn/Estedad 700, white, 1.0–1.14 leading | **سخت تمرین کن.** |
+| Line 2 | same face/weight, **red `#FF3B30` (dark) or `#E10600` (light)**, same size | **قوی‌تر بمان.** |
+
+Rules: at most **two** beats (three only on the home hero, and then the third is white); each beat is ≤ 7 words; the period is part of the design and must be a Persian full stop (`٫`/`.`); on mobile the two beats may share one visual line if both stay ≥ 32px. The pattern repeats in every section headline so the site reads as one voice.
+
+---
+
+### 5.5 Numerals and figures
+
+- Persian digits everywhere user-facing (`Intl.NumberFormat('fa-IR')`), prices in تومان, grouping with the Persian thousands separator.
+- `dir="ltr"; unicode-bidi: isolate` on any figure that must not reorder (`۱۸:۳۰`, `۳ / ۸`, `+۹۸…`).
+- Stats use Estedad 700 tabular at `clamp(1.75rem, 4.5vw, 2.75rem)` with a `+`/unit in a smaller weight, matching the reference's `200+` treatment.
 
 ---
 
@@ -312,8 +365,9 @@ This is a **typographic lockup, not a logo** — it is what we ship until an own
 
 ### 6.3 Radius & borders (Decision — "industrial, controlled")
 
-`--radius-sm: 4px`, `--radius-md: 8px`, `--radius-lg: 14px`, `--radius-xl: 20px`, `--radius-button: 8px`, `--radius-pill: 9999px`.
-Pills are reserved for **chips, time slots, and status badges** — not for buttons or cards. Cards use `--radius-lg`. A card's red rail is 2px, expanding to 6px on hover/active (`border-inline-start`).
+`--radius-sm: 2px`, `--radius-md: 4px`, `--radius-lg: 8px`, `--radius-xl: 12px`, `--radius-button: 4px`, `--radius-pill: 9999px`.
+
+The reference is almost square: buttons are rectangles, cards have 4–8px corners. Pills are reserved for **time slots, filter chips and status badges** — never for buttons or content cards. Photo cards use `--radius-lg`; the red rail is 2px, expanding to 6px on hover/active (`border-inline-start`).
 
 ### 6.4 Elevation
 
@@ -325,7 +379,9 @@ Borders and surface steps carry hierarchy. Shadows exist only for floating layer
 
 ### 6.6 Header & mobile action bar
 
-- **Header**: 72px desktop / 60px mobile; transparent over the hero, then `#0A0A0B` at 92% + hairline + `--shadow-sm` after 24px scroll. Hides on scroll-down, returns on scroll-up (mobile only). Nav (desktop): خانه · کلاس‌ها · برنامه هفتگی · مربیان · گالری · تعرفه · تماس. Right side: `ورود اعضا` (ghost) + `رزرو جلسه` (primary).
+- **Header**: 68px desktop / 56px mobile; transparent over the hero, then `#0A0A0B` at 92% + hairline after 24px scroll (no shadow — the reference uses a hairline). Hides on scroll-down, returns on scroll-up (mobile only).
+- **Nav**: 13px, weight 500, `--muted-foreground`; hover → white; **active item = 2px red underline, 10px below the text** (the reference's cue). Desktop order: خانه · کلاس‌ها · برنامه هفتگی · مربیان · گالری · تعرفه · تماس. Inline-end: `ورود اعضا` (ghost) + `رزرو جلسه` (primary rectangle).
+- Nav must survive 7 items at 1024px: collapse `گالری` and `تماس` into the footer + mobile menu below 1100px rather than shrinking type.
 - **Mobile action bar** (fixed, 64px + safe-area): two buttons — `رزرو` (primary, 60%) and `تماس` (outline with phone icon). Shown on all pages except `/book*` and `/account*` (where the flow's own sticky CTA replaces it) and hidden while a keyboard is open.
 
 ---
@@ -344,6 +400,8 @@ Naming: site-specific components live in `src/components/site/**` with a `dg-` C
 | `ghost` | text `#A1A1AA` → white on hover, bg `#1D1D20` | text `#52525B` | icon buttons, table rows |
 | `destructive` | 1px red border, red text, hover fill `#E10600`/white | same | cancel booking only |
 
+Labels: **uppercase + `+0.08em` tracking in Latin only** (`GET STARTED` style); Persian labels stay sentence-case, weight 600, 15px — never letterspaced. A primary CTA may carry a trailing `←` (RTL-mirrored arrow), 16px, 8px gap. The reference's secondary is a **ghost with an outlined circular glyph**; we use that shape only for the hero's secondary action («تماشای باشگاه»), not as a general pattern.
+
 Sizes: `sm 36px`, `md 44px`, `lg 52px` (mobile primary is always ≥48px). Icon-only buttons: 44×44 minimum, `aria-label` required. Loading: label swaps to a spinner + Persian verb («در حال رزرو…»), width locked to prevent layout shift. Disabled: 40% opacity + `cursor: not-allowed`, never removed from the tab order without reason.
 
 ### 7.2 Core components
@@ -351,7 +409,13 @@ Sizes: `sm 36px`, `md 44px`, `lg 52px` (mobile primary is always ≥48px). Icon-
 | Component | Anatomy / behaviour | States |
 |---|---|---|
 | **Section header** (`dg-section-head`) | red 16px dash + eyebrow, H2, optional lead (max 60ch), optional trailing link `همه کلاس‌ها ←` | default |
-| **Program card** (`dg-program-card`) | 4:5 duotone image (or type-only), name, `kind` chip (خصوصی/گروهی), duration, price, capacity meter, hover: red rail 2→6px + image zoom 1.03 | default / hover / focus / sold-out (desaturated + «تکمیل») |
+| **Program card** (`dg-program-card`) | the reference's portrait card: **3:5 photo, bottom gradient, uppercase title (or Persian 700), 1px hairline, one-line description**, plus our data (duration, price, capacity meter). Hover: red rail 2→6px + image zoom 1.03 | default / hover / focus / sold-out (desaturated + «تکمیل») |
+| **Hero stats band** (`dg-stats`) | the reference's four-item strip: thin-line icon, Estedad numeral (`۸–۲۲`, `۷`, `×۵` مربی), tiny uppercase label beneath, hairline between items, on `#141416` with a 1px top/bottom border. **Facts only** — no invented member counts | default / loading (fixed-height skeleton) |
+| **Filter tabs** (`dg-tabs`) | horizontal row, 13px, `--muted-foreground`; active = white text + 2px red underline (reference's `ALL / STRENGTH / HIIT / YOGA`) | default / hover / active / disabled |
+| **Progress line chart** (`dg-chart`) | `recharts` line, 2px red stroke, white 4px dots with black ring, `#2A2A2E` grid at 25% opacity, no area fill unless a target is set; weekly labels in Persian digits; `aria-label` + a visually-hidden table of the same numbers | has-data / empty (dot-matrix + «هنوز داده‌ای ثبت نشده») |
+| **Activity triplet** (`dg-activity`) | three inline stats (`WORKOUTS / CALORIES / DURATION` → `جلسات / دقیقه تمرین / این هفته`) with hairline dividers | default |
+| **Upcoming session card** (`dg-upcoming`) | thumbnail + program name + coach + time chip + red `شروع`/`جزئیات` action; sits first in `/account` | has-booking / none («جلسه‌ای رزرو نشده» + `رزرو جلسه`) |
+| **Bottom tab bar** (mobile `/account*`) | 4 items (خانه/رزروها/اعتبار/پروفایل), 56px + safe-area, active icon + label in red, icons 22px, always `aria-current` | default |
 | **Slot pill** (`dg-slot`) | time `۱۸:۳۰`, capacity `۲ از ۸`, state dot | available / few-left (warning) / full (disabled, line-through) / selected (red border + red dot) / past (40% opacity) |
 | **Timetable row** | day, time, program, coach, capacity bar, `رزرو` link | same as slot |
 | **Coach card** | 4:5 portrait, name, title (مربی بدنسازی / مربی بانوان), 2 specialty chips, `دیدن برنامه` | hover reveals a 1px red underline on the name |
@@ -456,19 +520,20 @@ Sizes: `sm 36px`, `md 44px`, `lg 52px` (mobile primary is always ≥48px). Icon-
 
 Section archetypes: **A** hero, **B** info strip, **C** card grid, **D** timetable, **E** split feature, **F** stat band, **G** mosaic gallery, **H** quote band, **I** CTA band, **J** form, **K** footer.
 
-### 11.1 Home — `/`
+### 11.1 Home — `/`  (structure taken from the reference, top to bottom)
 
-1. **A · Hero** (dark, 88vh desktop / auto mobile): eyebrow «باشگاه بدنسازی دات — لاهیجان»; H1 three beats («قوی‌تر از دیروز / منظم‌تر از همیشه / همین امروز شروع کن» — final wording for approval); lead (1 line, ≤90 chars); dual CTA `رزرو جلسه` + `ورود اعضا`; screen-card cluster (next session · this week · your credits — real data if available, otherwise the three cards become: hours card, women's-session card, phone card).
-2. **B · Info strip**: `۸ تا ۲۲، هفت روز هفته` · `لاهیجان، کمربندی، نبش ترمینال جدید` · `۰۹۳۳۳۳۰۵۵۰۹` (tel: link).
-3. **C · Programs**: 3–4 cards from `listServices`; trailing `همه کلاس‌ها`.
-4. **F · Why DOT**: 4 stat/feature blocks with oversized numerals (`۷ روز`, `۲۲ ساعت`, `۱ مربی مخصوص`, `۰ بهانه`).
-5. **D · Timetable teaser**: next 7 days, next available slots, capacity meters; CTA `برنامه کامل`.
-6. **C · Coaches**: 3 coach cards (from `listResources kind:staff`), each with `دیدن برنامه`.
-7. **G · Gallery teaser**: 5-image asymmetric mosaic → `/gallery`.
-8. **H · Member words**: real quotes only; omit if none.
-9. **E · Membership teaser**: what a membership includes + `هماهنگی و ثبت‌نام` (no fake checkout).
-10. **I · Location & hours**: address, map link (coords), phone, Instagram; note about women's sessions (Pending Q-A).
-11. **K · Footer**.
+1. **A · Header over hero** — wordmark inline-start, 7-item nav with red active underline, `ورود اعضا` + `رزرو جلسه` inline-end.
+2. **A · Hero** (dark, ~86vh desktop / auto mobile): copy inline-start, **full-bleed desaturated photograph inline-end** (bleeding to the top and the outside edge), `dg-gradient-hero` on the seam. Two-beat H1 (§5.4, final wording for approval) — e.g. **«سخت تمرین کن.»** white / **«قوی‌تر بمان.»** red; one-line lead (≤90 chars); red `رزرو جلسه ←` + ghost `تماشای باشگاه`. On mobile the photo drops below the copy as a 3:2 band with the gradient reversed.
+3. **B · Stats band** — directly under the hero, no gap: `۸–۲۲ ساعت کار` · `۷ روز هفته` · `مربی خصوصی` · `سالن بانوان` (last item Pending Q-A). Hairline dividers, tabs on mobile.
+4. **C · Programs** (the reference's second section): inline-start editorial block (red eyebrow `برنامه‌های ما`, two-beat headline, grey paragraph, red `همه برنامه‌ها ←`), inline-end **four portrait program cards** in a row (2-up scroll on mobile) from `listServices`.
+5. **D · Timetable teaser**: next 7 days, next available slots, capacity meters; CTA `برنامه هفتگی کامل`.
+6. **E · Why DOT** (split feature): photograph one side, four reasons the other, numbered `۰۱–۰۴` in red.
+7. **C · Coaches**: 3–4 coach cards (portrait + name + specialty chips) from `listResources kind:staff`.
+8. **G · Gallery teaser**: asymmetric 5-image mosaic → `/gallery`.
+9. **F · Light band** (the reference's grey app band): here it carries the **member area preview** — «حساب کاربری شما»: one real upcoming-session card + credits ring + a note that it needs sign-in. If there is no session, the band becomes the plan comparison table. This is the only light band on the page.
+10. **H · Member words**: real quotes only; omit if none.
+11. **I · Location & hours + CTA band**: address, coords map link, phone, Instagram, women's-session note (Pending Q-A), red `رزرو جلسه`.
+12. **K · Footer**.
 
 ### 11.2 Other routes
 
@@ -483,7 +548,7 @@ Section archetypes: **A** hero, **B** info strip, **C** card grid, **D** timetab
 - **`/contact`** — info + form (`createEntity('contact_message')`, public create) + map link; success state «پیام شما ثبت شد، به‌زودی تماس می‌گیریم.»
 - **`/faq`** — accordion, 8–12 real questions.
 - **`/auth/login`** — OTP-first, password secondary, return route preserved **within the site only**.
-- **`/account`** hub — profile header + credits ring + next booking + quick links; `/account/bookings`, `/account/credits`, `/account/profile`.
+- **`/account`** hub — modelled on the reference's dashboard: profile header, then `UPCOMING SESSION` card first, then `پیشرفت هفتگی` (progress line chart) + activity triplet + credits ring; quick links; bottom tab bar on mobile. `/account/bookings`, `/account/credits`, `/account/profile`. **Charts render only real booking data**; with no data the block shows the empty state, never a sample curve.
 - **`/privacy`, `/terms`** — long-form light band, max 68ch.
 - **404** — «این صفحه پیدا نشد» + links home/schedule.
 
@@ -494,7 +559,7 @@ Section archetypes: **A** hero, **B** info strip, **C** card grid, **D** timetab
 - **Titles** (≤60 chars): `باشگاه دات | بدنسازی و برنامه تمرینی در لاهیجان`. Per-route suffix `— باشگاه دات`.
 - **Meta description**: 140–160 chars, includes Lahijan + hours + phone intent.
 - **JSON-LD** `HealthAndBeautyBusiness`/`SportsActivityLocation` with `name`, `telephone`, `address`, `geo`, `openingHoursSpecification` (Mo–Su 08:00–22:00), `sameAs` Instagram. **Only real data** from the Instagram profile; no invented ratings/reviews.
-- **Open Graph**: 1200×630 duotone image with the wordmark; per-route override where a real photo exists.
+- **Open Graph**: 1200×630 desaturated photo + wordmark lockup; per-route override where a real photo exists.
 - **Routing**: path params (`/programs/[id]`) so links are shareable; every page reachable by URL; no `?id=`.
 - Persian numerals everywhere user-facing; `tel:` links in Latin digits (`tel:+989333305509`), displayed in Persian.
 - No fake urgency ("۲ نفر باقی مانده" only if the API says so), no fake scarcity counters, no invented testimonials.
@@ -505,6 +570,7 @@ Section archetypes: **A** hero, **B** info strip, **C** card grid, **D** timetab
 
 | Concern | Where | Constraint |
 |---|---|---|
+| App identity | `VITE_APP_ID=6b0d60728d5ceb68dfe8d998` supplied at dev/build time | value is public, not a secret; never commit an env file; writes stay disabled while it is unset |
 | Tokens (ramps, semantic aliases, spacing, radius, easing) | append a second `@theme` block in `src/styles/tokens.css` | file is **not** hash-pinned; the scaffold's own comment says the agent appends a brand override block |
 | Site components / classes | `src/styles/components.css`, `src/styles/site.css` + `src/components/site/**` | editable |
 | Chrome | `src/components/Layout.jsx` (header, action bar, footer) | layout is discovered by glob; it must not use router hooks outside `<BrowserRouter>` |
@@ -514,7 +580,9 @@ Section archetypes: **A** hero, **B** info strip, **C** card grid, **D** timetab
 | Models | `joorchin/models.json` (Persian labels, per-action permissions, ≤25 models) | owner-scoped read for any member health data |
 | **Never touched** | `src/App.jsx`, `src/main.jsx`, `src/api/**`, `src/lib/**`, `vite*.config.js`, `index.html`, `vendor/site-ui/**`, `src/miniapp/**`, `public/fonts/**` (145 hashed files) | `pnpm check:joorchin` gates it |
 
-**Asset inventory required before P1 (Pending):** logo (SVG, mono + red), 6–10 gym photographs (≥2000px, licence confirmed), 3–5 coach portraits, one OG image, favicon/app icons. Sizes: hero 1920×1080 (≤220KB WebP/AVIF), program 4:5 800×1000, coach 4:5 800×1000, gallery 1:1 1200×1200.
+**Asset inventory required before P1 (Pending):** logo (SVG, mono + red), 6–10 gym photographs (≥2000px, licence confirmed), 3–5 coach portraits, one OG image, favicon/app icons. Sizes: hero 1920×1080 (≤220KB WebP/AVIF), program/coach portrait **3:5–4:5 800×1000**, gallery 1:1 1200×1200.
+
+**Reference asset:** `public/images/reference-image.jpg` is a design input, not content — keep it out of `joorchin/assets.json`, and move it out of `public/` before export so it is not published (§2.6).
 
 ---
 
@@ -541,7 +609,7 @@ Section archetypes: **A** hero, **B** info strip, **C** card grid, **D** timetab
 
   --space-section: clamp(3rem, 6vw, 5.5rem);
   --radius-sm:4px; --radius-md:8px; --radius-lg:14px; --radius-xl:20px;
-  --radius-button:8px; --radius-pill:9999px;
+  --radius-button:4px; --radius-pill:9999px;
   --shadow-sm:0 1px 2px rgb(0 0 0 / .4); --shadow-md:0 12px 32px rgb(0 0 0 / .45);
 
   --font-heading: var(--font-estedad);
@@ -561,8 +629,9 @@ Section archetypes: **A** hero, **B** info strip, **C** card grid, **D** timetab
 |---|---|---|
 | **Q-A** | Women's-only session days/hours vs mixed; female coach availability | Home hero copy, info strip, `/about`, timetable framing, FAQ |
 | **Q-B** | Real logo file (SVG) + photography pack, or written permission for specific Instagram media | Hero, gallery, coach cards, OG image |
-| **Q-C** | The Pinterest JPG uploaded into the workspace | Pixel-level validation of this system |
+| **Q-C** | ~~Reference JPG~~ **Received** (`public/images/reference-image.jpg`) — §2 is written from it. Still needed: confirmation that this composite (desktop page + 3 app screens) is *the* direction, and whether the app screens are in scope | Final visual sign-off; scope of the member area |
+| **Q-F** | Condensed display font (Oswald / Barlow Condensed / Archivo) — requires adding a licensed woff2 while `public/fonts/**` is hash-pinned | Headline fidelity to the reference; otherwise §5.2 approximation stands |
 | **Q-D** | Pricing model (per session / membership / punch card / phone-only) | `/membership`, program cards, CTA copy |
 | **Q-E** | Are bookings taken online at all in phase 1, or is the site "call/reserve via phone"? | `/schedule` → `/book` depth |
 
-Until Q-A…Q-E are answered, the system above is complete and buildable **except** for the specific content and the two commerce surfaces — and it degrades honestly rather than with mock data.
+Until Q-A…Q-F are answered, the system above is complete and buildable **except** for the specific content and the commerce surfaces — and it degrades honestly rather than with mock data. **App ID for this project: `6b0d60728d5ceb68dfe8d998`** (AUDIT §9).
